@@ -1,0 +1,11 @@
+env/
+.last_image_name
+.last_platform
+.last_version
+auto.command
+load_and_up.sh
+try_dongle.tar
+DonglePackage/
+publish/
+*/bin/
+*/obj/

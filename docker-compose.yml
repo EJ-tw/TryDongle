@@ -1,0 +1,15 @@
+services:
+  try_dongle:
+    container_name: try_dongle
+    env_file:
+      - env/production.env
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: try_dongle:0.1.0
+    privileged: true  # 允許容器存取主機硬體
+    ports:
+      - "12300:12300"
+    volumes:
+      - "/dev/bus/usb:/dev/bus/usb"  # 讀取USB裝置
+      - "/run/udev:/run/udev:ro"  # 裝置資訊與事件狀態
